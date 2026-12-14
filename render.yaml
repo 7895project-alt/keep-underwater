@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: keep-underwater
+    runtime: node
+    plan: free
+    buildCommand: echo no build
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: AI_PROVIDER
+        value: gemini
+      - key: HAEMA_MODEL
+        value: gemini-3.8-flash
+      - key: GEMINI_API_KEY
+        sync: false

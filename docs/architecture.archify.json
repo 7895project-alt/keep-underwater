@@ -1,0 +1,375 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "KEEP UNDERWATER 서비스 구조",
+  "locale": "ko",
+  "output": ".archify/architecture-keep-underwater/keep-underwater.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://localhost/keep-underwater.git",
+   "link_mode": "local-only",
+   "revision": "2e09e803c6763844ea7063d319f81392290e875d"
+  }
+ },
+ "layout": {
+  "mode": "grid",
+  "cols": 5
+ },
+ "components": [
+  {
+   "id": "user",
+   "type": "external",
+   "label": "사용자",
+   "sublabel": "웹 브라우저",
+   "row": 0,
+   "col": 1
+  },
+  {
+   "id": "ui",
+   "type": "frontend",
+   "label": "화면",
+   "sublabel": "메인 · 그림책 · 멤버십",
+   "sources": [
+    {
+     "path": "public/index.html",
+     "line": 994,
+     "end_line": 1000,
+     "label": "메인 화면"
+    },
+    {
+     "path": "public/index.html",
+     "line": 1323,
+     "end_line": 1330,
+     "label": "그림책"
+    }
+   ],
+   "row": 1,
+   "col": 1
+  },
+  {
+   "id": "dive",
+   "type": "frontend",
+   "label": "다이브 흐름",
+   "sublabel": "수심별 대화 · 편지 · 해 볼 일",
+   "sources": [
+    {
+     "path": "public/index.html",
+     "line": 1378,
+     "end_line": 1384,
+     "label": "입수"
+    },
+    {
+     "path": "public/index.html",
+     "line": 1460,
+     "end_line": 1465,
+     "label": "꾹 눌러 내려가기"
+    },
+    {
+     "path": "public/index.html",
+     "line": 1654,
+     "end_line": 1660,
+     "label": "수면 도착"
+    }
+   ],
+   "row": 2,
+   "col": 0
+  },
+  {
+   "id": "room",
+   "type": "frontend",
+   "label": "수면 대화방",
+   "sublabel": "기억하는 해마와 대화",
+   "sources": [
+    {
+     "path": "public/index.html",
+     "line": 2231,
+     "end_line": 2236
+    }
+   ],
+   "row": 2,
+   "col": 2
+  },
+  {
+   "id": "askai",
+   "type": "frontend",
+   "label": "AI 요청 모듈",
+   "sublabel": "askAI · 실시간 표시",
+   "sources": [
+    {
+     "path": "public/index.html",
+     "line": 597,
+     "end_line": 612,
+     "label": "재시도 · 시간 초과"
+    },
+    {
+     "path": "public/index.html",
+     "line": 508,
+     "end_line": 517,
+     "label": "연결 방식 선택"
+    }
+   ],
+   "row": 3,
+   "col": 1
+  },
+  {
+   "id": "store",
+   "type": "database",
+   "label": "브라우저 저장소",
+   "sublabel": "localStorage",
+   "sources": [
+    {
+     "path": "public/index.html",
+     "line": 474,
+     "end_line": 474
+    },
+    {
+     "path": "public/index.html",
+     "line": 503,
+     "end_line": 506
+    }
+   ],
+   "row": 2,
+   "col": 1
+  },
+  {
+   "id": "server",
+   "type": "backend",
+   "label": "Node 서버",
+   "sublabel": "server.js · 화면 제공",
+   "sources": [
+    {
+     "path": "server.js",
+     "line": 121,
+     "end_line": 138
+    }
+   ],
+   "row": 1,
+   "col": 3
+  },
+  {
+   "id": "proxy",
+   "type": "backend",
+   "label": "/api/haema",
+   "sublabel": "AI 대리 호출 · 요청 제한",
+   "sources": [
+    {
+     "path": "server.js",
+     "line": 54,
+     "end_line": 60,
+     "label": "요청 제한"
+    },
+    {
+     "path": "server.js",
+     "line": 66,
+     "end_line": 73,
+     "label": "공급자 선택"
+    },
+    {
+     "path": "server.js",
+     "line": 100,
+     "end_line": 104,
+     "label": "스트리밍 전달"
+    }
+   ],
+   "row": 3,
+   "col": 3
+  },
+  {
+   "id": "env",
+   "type": "security",
+   "label": "환경 변수",
+   "sublabel": "API 키 · 모델",
+   "sources": [
+    {
+     "path": "server.js",
+     "line": 14,
+     "end_line": 20
+    }
+   ],
+   "row": 2,
+   "col": 3
+  },
+  {
+   "id": "gemini",
+   "type": "external",
+   "label": "Gemini API",
+   "sublabel": "기본 · 무료 등급",
+   "sources": [
+    {
+     "path": "server.js",
+     "line": 66,
+     "end_line": 70
+    }
+   ],
+   "row": 4,
+   "col": 3
+  },
+  {
+   "id": "claudeapi",
+   "type": "external",
+   "label": "Claude API",
+   "sublabel": "선택",
+   "sources": [
+    {
+     "path": "server.js",
+     "line": 71,
+     "end_line": 75
+    }
+   ],
+   "row": 3,
+   "col": 4
+  },
+  {
+   "id": "claudeapp",
+   "type": "external",
+   "label": "Claude 앱",
+   "sublabel": "claude.ai에서 열 때",
+   "sources": [
+    {
+     "path": "public/index.html",
+     "line": 511,
+     "end_line": 512
+    }
+   ],
+   "row": 4,
+   "col": 1
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "브라우저",
+   "wraps": [
+    "ui",
+    "dive",
+    "room",
+    "askai",
+    "store"
+   ]
+  },
+  {
+   "kind": "security-group",
+   "label": "서버 (Render)",
+   "wraps": [
+    "server",
+    "proxy",
+    "env"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "user-ui",
+   "from": "user",
+   "to": "ui",
+   "label": "클릭 · 입력",
+   "variant": "emphasis"
+  },
+  {
+   "id": "server-ui",
+   "from": "server",
+   "to": "ui",
+   "label": "index.html"
+  },
+  {
+   "id": "ui-dive",
+   "from": "ui",
+   "to": "dive",
+   "label": "입수"
+  },
+  {
+   "id": "ui-room",
+   "from": "ui",
+   "to": "room",
+   "label": "대화"
+  },
+  {
+   "id": "dive-askai",
+   "from": "dive",
+   "to": "askai",
+   "label": "프롬프트",
+   "variant": "emphasis"
+  },
+  {
+   "id": "room-askai",
+   "from": "room",
+   "to": "askai",
+   "label": "프롬프트"
+  },
+  {
+   "id": "dive-store",
+   "from": "dive",
+   "to": "store",
+   "label": "기록 · 편지"
+  },
+  {
+   "id": "room-store",
+   "from": "room",
+   "to": "store",
+   "label": "대화 · 메모"
+  },
+  {
+   "id": "askai-proxy",
+   "from": "askai",
+   "to": "proxy",
+   "label": "POST · 스트리밍",
+   "variant": "emphasis"
+  },
+  {
+   "id": "askai-claudeapp",
+   "from": "askai",
+   "to": "claudeapp",
+   "label": "claude.use",
+   "variant": "dashed"
+  },
+  {
+   "id": "env-proxy",
+   "from": "env",
+   "to": "proxy",
+   "label": "API 키",
+   "variant": "security"
+  },
+  {
+   "id": "proxy-gemini",
+   "from": "proxy",
+   "to": "gemini",
+   "label": "SSE 호출",
+   "variant": "emphasis"
+  },
+  {
+   "id": "proxy-claude",
+   "from": "proxy",
+   "to": "claudeapi",
+   "label": "AI_PROVIDER=claude",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "해마의 대답",
+   "items": [
+    "화면이 지시문과 대화 기록으로 프롬프트를 만든다",
+    "서버가 AI를 대신 호출하고 글자를 그대로 흘려보낸다",
+    "실패하면 원인을 표시하고 정해 둔 문장으로 대체"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "보안",
+   "items": [
+    "API 키는 서버 환경 변수에만 있다",
+    "접속자마다 1분 20번으로 요청 제한"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "저장",
+   "items": [
+    "다이브 기록, 편지, 계정은 브라우저 저장소에만 저장",
+    "로그인과 결제는 테스트 기능"
+   ]
+  }
+ ]
+}
