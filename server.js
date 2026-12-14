@@ -16,7 +16,8 @@ const GEMINI_KEY = process.env.GEMINI_API_KEY || "";
 const CLAUDE_KEY = process.env.ANTHROPIC_API_KEY || "";
 const PROVIDER = (process.env.AI_PROVIDER || (GEMINI_KEY || !CLAUDE_KEY ? "gemini" : "claude")).toLowerCase() === "claude" ? "claude" : "gemini";
 const API_KEY = PROVIDER === "gemini" ? GEMINI_KEY : CLAUDE_KEY;
-const MODEL = process.env.HAEMA_MODEL || (PROVIDER === "gemini" ? "gemini-3.8-flash" : "claude-haiku-5-5");
+const MODEL = process.env.HAEMA_MODEL || (PROVIDER === "gemini" ? "gemini-3.5-flash-lite" : "claude-haiku-5-5");
+const THINKING = (process.env.HAEMA_THINKING || (/flash-lite/.test(MODEL) ? "minimal" : "low")).toLowerCase();
 const BASE_URL = (process.env.AI_BASE_URL || (PROVIDER === "gemini" ? "https://generativelanguage.googleapis.com" : "https://api.anthropic.com")).replace(/\/$/, "");
 const MAX_PROMPT = 24000;
 const PER_MINUTE = Number(process.env.HAEMA_PER_MINUTE) || 20;
@@ -67,7 +68,7 @@ async function haema(req, res) {
     ? {
         url: BASE_URL + "/v1beta/models/" + encodeURIComponent(MODEL) + ":streamGenerateContent?alt=sse",
         headers: { "content-type": "application/json", "x-goog-api-key": API_KEY },
-        body: { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 2048 } }
+        body: { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 1024, thinkingConfig: { thinkingLevel: THINKING } } }
       }
     : {
         url: BASE_URL + "/v1/messages",
@@ -137,5 +138,5 @@ http.createServer((req, res) => {
   res.writeHead(405); res.end();
 }).listen(PORT, () => {
   console.log("KEEP UNDERWATER  http://localhost:" + PORT);
-  console.log(API_KEY ? "해마 AI: " + PROVIDER + " / " + MODEL : (PROVIDER === "gemini" ? "GEMINI_API_KEY" : "ANTHROPIC_API_KEY") + "가 없어요. .env 파일을 확인해 주세요.");
+  console.log(API_KEY ? "해마 AI: " + PROVIDER + " / " + MODEL + (PROVIDER === "gemini" ? " / thinking " + THINKING : "") : (PROVIDER === "gemini" ? "GEMINI_API_KEY" : "ANTHROPIC_API_KEY") + "가 없어요. .env 파일을 확인해 주세요.");
 });

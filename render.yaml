@@ -10,6 +10,8 @@ services:
       - key: AI_PROVIDER
         value: gemini
       - key: HAEMA_MODEL
-        value: gemini-3.8-flash
+        value: gemini-3.5-flash-lite
+      - key: HAEMA_THINKING
+        value: minimal
       - key: GEMINI_API_KEY
         sync: false

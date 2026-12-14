@@ -10,7 +10,7 @@
    ```
    AI_PROVIDER=gemini
    GEMINI_API_KEY=여기에_키
-   HAEMA_MODEL=gemini-3.8-flash
+   HAEMA_MODEL=gemini-3.5-flash-lite
    PORT=3000
    ```
 
@@ -20,7 +20,7 @@
    node server.js
    ```
 
-4. 브라우저에서 http://localhost:3000 을 열어요. 터미널에 `해마 AI: gemini / gemini-3.8-flash`가 보이면 연결된 거예요.
+4. 브라우저에서 http://localhost:3000 을 열어요. 터미널에 `해마 AI: gemini / gemini-3.5-flash-lite`가 보이면 연결된 거예요.
 
 ## 구조
 
@@ -34,7 +34,8 @@
 | `AI_PROVIDER` | `gemini` 또는 `claude` |
 | `GEMINI_API_KEY` | Gemini API 키 |
 | `ANTHROPIC_API_KEY` | Claude API 키 (`AI_PROVIDER=claude`일 때) |
-| `HAEMA_MODEL` | 모델. Gemini는 `gemini-3.8-flash`, `gemini-3.5-flash-lite` 등, Claude는 `claude-haiku-5-5` 등 |
+| `HAEMA_MODEL` | 모델. Gemini는 `gemini-3.5-flash-lite`(빠름), `gemini-3.8-flash`(느리지만 더 똑똑함) 등, Claude는 `claude-haiku-5-5` 등 |
+| `HAEMA_THINKING` | Gemini 생각 단계. `minimal`(가장 빠름), `low`, `medium`, `high`. flash-lite 기본 minimal, 그 외 기본 low. gemini-3.8-flash는 minimal을 지원하지 않아요 |
 | `HAEMA_PER_MINUTE` | 한 접속자가 1분에 보낼 수 있는 요청 수. 기본 20 |
 | `PORT` | 포트. 기본 3000 |
 
