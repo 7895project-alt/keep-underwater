@@ -123,6 +123,42 @@ html.under .btn.text { min-height: 34px; padding: 0 6px; }
 .controls { display: flex; flex-direction: column; gap: 10px; flex: none; }
 .say { display: flex; gap: 8px; }
 .say input { flex: 1 1 auto; min-width: 0; }
+textarea { width: 100%; min-height: 150px; resize: vertical; font: inherit; color: inherit; line-height: 1.8; background: rgba(4, 20, 30, 0.6); border: 1px solid var(--line); border-radius: 3px; padding: 14px 16px; }
+textarea::placeholder { color: var(--muted); }
+.said { white-space: pre-wrap; font-size: 17px; line-height: 36px; color: #F4F1E6; }
+.again-reply { padding: 4px 0 0 16px; border-left: 2px solid var(--warm); }
+.again-reply .who { font-size: 13px; color: var(--warm); }
+.again-reply .t { font-size: 17px; line-height: 1.8; }
+.again-reply .t.typing { color: var(--warm); letter-spacing: 0.3em; }
+.past { display: flex; flex-direction: column; gap: 8px; }
+.past-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 16px; align-items: start; padding: 14px 18px; background: rgba(255, 246, 226, 0.06); border: 1px solid rgba(244, 215, 166, 0.3); border-radius: 3px; }
+.past-item .mail-text { white-space: pre-wrap; }
+.past-item .btn.text { min-height: 0; padding: 2px 4px; font-size: 13px; }
+.past-acts { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.msgs.thread { overflow: visible; flex: none; padding: 0; }
+.guess { border-color: rgba(244, 215, 166, 0.45); background: rgba(255, 246, 226, 0.06); }
+.guess-head { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--warm); }
+.guess-head svg { width: 18px; height: 18px; }
+.guess-body { display: flex; flex-direction: column; gap: 10px; }
+.guess-lead { font-size: 17px; line-height: 1.7; }
+.picks { display: flex; flex-direction: column; gap: 8px; }
+.pick { text-align: left; font: inherit; color: var(--ink); line-height: 1.6; padding: 11px 14px; background: rgba(4, 20, 30, 0.5); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
+.pick:hover, .pick:focus-visible { border-color: var(--warm); }
+.typing-line { color: var(--warm); }
+.pick { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.pick.on { border-color: var(--warm); background: rgba(255, 246, 226, 0.08); }
+.pick:disabled { cursor: default; }
+.pick:disabled:not(.on) { opacity: 0.5; }
+.sent { border-color: rgba(244, 215, 166, 0.45); background: rgba(255, 246, 226, 0.06); }
+.sent-line { font-size: 19px; line-height: 1.7; color: #F4F1E6; }
+.sent-line.big { font-size: clamp(20px, 3vw, 26px); text-align: center; padding: 10px 0 14px; text-shadow: 0 0 24px rgba(244, 215, 166, 0.35); }
+.afloat { animation: afloat 2.6s ease-in forwards; }
+@keyframes afloat { to { transform: translateY(-150px); opacity: 0; filter: blur(3px); letter-spacing: 0.08em; } }
+@media (prefers-reduced-motion: reduce) { .afloat { animation: none; opacity: 0; transition: opacity 0.5s; } }
+.again-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 18px; background: rgba(255, 246, 226, 0.06); border: 1px solid rgba(244, 215, 166, 0.35); border-radius: 3px; }
+.again-card h3 { font-size: 17px; }
+.again-card p { font-size: 14px; color: var(--muted); }
+.again-card > div { flex: 1 1 260px; min-width: 0; }
 input[type="text"], input[type="password"] { width: 100%; background: rgba(4, 20, 30, 0.6); border: 1px solid var(--line); border-radius: 3px; padding: 11px 14px; }
 input::placeholder { color: var(--muted); }
 .weights { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
@@ -454,12 +490,12 @@ html.how:not(.under) .col { max-width: 940px !important; }
     { title: "하지 못한 말", blurb: "끝내 삼킨 말을 꺼내 봐요.",
       theme: "마지막까지 삼켰던 말, 전하지 못한 말을 이곳에서 꺼내 보는 날입니다. 그 말을 실제로 상대에게 보내라고 권하지 않습니다.",
       qs: ["마지막으로 나눈 대화를 떠올려 볼래요? 어떤 말이 오갔어요?", "그때 하려다가 삼킨 말이 있었어요?", "바닥이에요. 여기선 아무도 듣지 않아요. 끝내 하지 못한 말을 지금 해 볼래요?"] },
-    { title: "화와 억울함", blurb: "눌러 둔 화를 안전하게 말해 봐요.",
-      theme: "눌러 둔 화와 억울함을 안전하게 말로 꺼내 보는 날입니다. 화를 부추기지도, 서둘러 달래지도 않습니다.",
-      qs: ["그 관계에서 지금 생각해도 억울한 일이 있다면, 어떤 일이에요?", "그 화가 지키려고 했던 건 뭐였을까요?", "바닥이에요. 화가 가라앉은 자리에는 어떤 마음이 남아 있어요?"] },
-    { title: "내 몫과 내 몫이 아닌 것", blurb: "자책을 들여다보고 내 몫을 나눠 봐요.",
-      theme: "자책을 들여다보고, 사용자의 몫이었던 것과 아니었던 것을 사용자가 스스로 나눠 보게 하는 날입니다. 대신 판정해 주지 않습니다.",
-      qs: ["스스로를 탓하게 되는 장면이 있다면, 어떤 장면이에요?", "그때의 나는 무엇을 알 수 없었을까요?", "바닥이에요. 내 몫이었던 것과 내 몫이 아니었던 것을 나눠서 말해 볼래요?"] },
+    { title: "아직 남은 마음", blurb: "미련과 그리움을 숨기지 않고 꺼내 봐요.",
+      theme: "아직 남아 있는 마음(미련, 그리움, 여전히 좋아하는 마음)을 부끄러워하지 않고 꺼내 보는 날입니다. 그 마음을 없애라고 하지도, 다시 연락하라고 권하지도 않습니다. 남아 있는 마음 그대로를 알아줍니다.",
+      qs: ["요즘도 그 사람이 불쑥 떠오르는 순간이 있어요? 어떤 때예요?", "그 마음이 그리워하는 건 그 사람이에요, 아니면 그 사람과 함께 있던 때의 나예요?", "바닥이에요. 아직 남아 있는 마음을, 숨기지 않고 있는 그대로 말해 볼래요?"] },
+    { title: "내 몫과 내 몫이 아닌 것", blurb: "자책과 억울함을 나란히 놓고 내 몫을 나눠 봐요.",
+      theme: "자책과 억울함을 나란히 놓고, 사용자의 몫이었던 것과 아니었던 것을 사용자가 스스로 나눠 보게 하는 날입니다. 화가 올라오면 부추기지도 서둘러 달래지도 않고 그대로 듣습니다. 대신 판정해 주지 않습니다.",
+      qs: ["스스로를 탓하게 되는 장면이 있다면, 어떤 장면이에요?", "반대로, 지금 생각해도 억울하거나 화가 나는 장면도 있어요?", "바닥이에요. 내 몫이었던 것과 내 몫이 아니었던 것을 나눠서 말해 볼래요?"] },
     { title: "그때의 나", blurb: "그 관계 안의 나를 돌아봐요.",
       theme: "그 관계 안에서 사용자가 어떤 사람이었는지, 무엇을 애썼는지 돌아보는 날입니다.",
       qs: ["그 사람 옆에 있을 때의 나는 어떤 사람이었어요?", "그 관계에서 내가 가장 애썼던 건 뭐였어요?", "바닥이에요. 그때의 나에게 고맙다고 말할 수 있는 게 있다면 뭐예요?"] },
@@ -480,6 +516,7 @@ html.how:not(.under) .col { max-width: 940px !important; }
     d.seenAbout = !!d.seenAbout;
     d.seenHow = !!d.seenHow;
     if (!Array.isArray(d.notes)) d.notes = [];
+    if (!Array.isArray(d.reunion)) d.reunion = [];
     if (!d.course || !Array.isArray(d.course.done)) d.course = { done: [] };
     if (!d.quota || typeof d.quota !== "object") d.quota = { day: "", n: 0 };
     return d;
@@ -782,6 +819,7 @@ html.how:not(.under) .col { max-width: 940px !important; }
     book: '<path d="M12 6.2c-2.2-1.6-5.2-1.6-8 0v13c2.8-1.6 5.8-1.6 8 0 2.2-1.6 5.2-1.6 8 0v-13c-2.8-1.6-5.8-1.6-8 0z"/><path d="M12 6.2v13"/>',
     course: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M7 15.5q1.25-1.8 2.5 0t2.5 0 2.5 0 2.5 0"/>',
     talk: '<path d="M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v6.5a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.6V16.5h-2A2.5 2.5 0 0 1 3 14V7.5A2.5 2.5 0 0 1 5.500 5z"/><circle cx="8.5" cy="10.8" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="10.8" r=".9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10.8" r=".9" fill="currentColor" stroke="none"/>',
+    again: '<circle cx="8" cy="9" r="2.6"/><circle cx="16" cy="9" r="2.6"/><path d="M3.5 19c.4-3 2.200-4.600 4.500-4.600 1.500 0 2.800.700 3.600 1.900M20.500 19c-.4-3-2.200-4.600-4.500-4.600-1.500 0-2.800.700-3.600 1.900" stroke-dasharray="2.400 2"/>',
     letter: '<rect x="3" y="5.5" width="18" height="13.5" rx="2.2"/><path d="M3.6 7.6l8.4 6.2 8.4-6.2"/>',
     member: '<path d="M12 20.5C5.6 18.6 2.8 12.6 4.9 8.3 7.2 3.900 16.8 3.900 19.1 8.3c2.100 4.300-.7 10.300-7.100 12.200z"/><path d="M12 20.5V5.200M12 20.5L7 6.300M12 20.5l5-14.200"/>',
     user: '<circle cx="12" cy="8" r="3.600"/><path d="M4.800 20.500c.4-4.200 3.300-6.500 7.200-6.500s6.800 2.300 7.200 6.500"/>',
@@ -1040,7 +1078,6 @@ html.how:not(.under) .col { max-width: 940px !important; }
           ]) : null
         ]),
         el("footer", { class: "title-foot" }, [
-          el("span", { text: "해마는 AI이고 전문 상담을 대신하지 않아요." }),
           ibtn("buoy", "안내와 기록 관리", "text", guide)
         ])
       ], null);
@@ -1846,6 +1883,13 @@ function about(i) {
       note ? el("p", { class: "small", text: note }) : null,
       el("div", { class: "btns" }, action),
       list,
+      data.seenAbout || data.dives.length ? el("div", { class: "again-card" }, [
+        el("div", null, [
+          el("h3", { text: "만약 그 사람을 다시 만난다면" }),
+          el("p", { text: data.dives.length ? "코스에서 들려준 이야기를 바탕으로, 해마가 하고 싶어 할 말을 먼저 짐작해 줘요." : "그 사람에게 하고 싶은 말을 적고, 해마와 그 말을 들여다봐요." })
+        ]),
+        ibtn("again", "다시 만난다면", "line", function () { reunion(); })
+      ]) : null,
       el("p", { class: "small" }, [document.createTextNode("다음 코스 "), el("span", { class: "tag", text: "가족에게 받은 말 · 준비 중" }), document.createTextNode(" "), el("span", { class: "tag", text: "나를 미워하는 마음 · 준비 중" })])
     ], h);
   }
@@ -1912,6 +1956,403 @@ function about(i) {
     ], h);
   }
 
+  var REUNION_TURNS = 6, reunionGuess = null;
+  var REUNION_NEXT = [
+    "그 말을 들으면 그 사람은 뭐라고 답할 것 같아요?",
+    "그 사람에게서 정말 듣고 싶은 대답은 어떤 말이에요?",
+    "그 말을 다 하고 돌아서는 나는 어떤 표정일 것 같아요?",
+    "그 말 중에 그 사람이 아니라 나에게 해 주고 싶은 부분도 있어요?",
+    "처음 헤어졌을 때라면 지금과 다른 말을 했을 것 같아요?",
+    "여기까지 꺼내 놓고 나니, 그 말의 무게가 처음과 달라졌어요?"
+  ];
+  function callName() { return store.current ? store.current + " 님" : "당신"; }
+  function reunionMaterial(skip) {
+    var out = data.dives.slice(-7).filter(function (d) { return !d.care; }).map(function (d) {
+      return "[" + fmtDate(d.ts) + " 다이브" + (d.course ? ", 7일 코스 " + d.course + "일차 ‘" + COURSE[d.course - 1].title + "’" : "") + "]" +
+        (d.emotions && d.emotions.length ? " 고른 감정: " + d.emotions.join(", ") + "." : "") +
+        (d.heavy ? " 가장 무거웠던 말: " + d.heavy + "." : "") +
+        (d.left ? " 바닥에 두고 온 것: " + d.left + "." : "") + (d.carried ? " 가지고 올라온 것: " + d.carried + "." : "") +
+        (d.memo ? "\n" + d.memo : "");
+    });
+    data.notes.slice(-4).forEach(function (n) { out.push("[" + fmtDate(n.ts) + " 수면에서 나눈 대화] " + n.text); });
+    var said = data.chat.filter(function (m) { return m[0] === "me"; }).slice(-8).map(function (m) { return "- " + cut(m[1], 120); });
+    if (said.length) out.push("[수면 대화방에서 사용자가 한 말]\n" + said.join("\n"));
+    var old = data.reunion.filter(function (r) { return r !== skip && !r.care; }).slice(-3).map(function (r) { return "- (" + fmtDate(r.ts) + ") " + cut(r.text, 200); });
+    if (old.length) out.push("[예전에 '다시 만난다면 하고 싶은 말'로 적은 것]\n" + old.join("\n"));
+    return out.join("\n\n");
+  }
+  function genGuess(material) {
+    return askAI(PERSONA + "사용자가 '만약 그 사람을 다시 만난다면 어떤 말을 하고 싶은가'를 적으려고 합니다. 적기 전에, 당신이 그동안 들은 이야기를 바탕으로 사용자가 하고 싶어 할 것 같은 말을 짐작해서 건넵니다.\n\n당신이 그동안 들은 이야기:\n" + material +
+      "\n\n아래 형식 그대로만 답하세요. 다른 말은 덧붙이지 않습니다.\n첫 줄: 그렇게 짐작한 까닭 한 문장(70자 이내). 사용자가 실제로 했던 표현을 하나 그대로 넣습니다. 단정하지 않고 '~것 같아요'로 끝냅니다.\n그다음 세 줄: 각 줄을 '- '로 시작하고, 사용자가 그 사람에게 직접 건네는 말투의 한 문장(45자 이내)을 씁니다. 세 문장은 서로 다른 마음(예: 묻고 싶은 것, 서운함이나 화, 고마움이나 작별)을 담습니다. 위 이야기에 없는 사실을 지어내지 않습니다." +
+      "\n사용자가 위험한 상태로 보이면 다른 말 없이 HELP 한 단어만 답합니다.");
+  }
+  function parseGuess(raw) {
+    if (!raw || isHelp(raw)) return null;
+    var why = "", lines = [];
+    String(raw).split(/\n+/).forEach(function (l) {
+      var t = l.trim();
+      if (!t) return;
+      var m = /^(?:[-•·*]|\d+[.)])\s*(.+)$/.exec(t);
+      if (m) { var c = m[1].replace(/^["'“‘「]+|["'”’」]+$/g, "").trim(); if (c && c.length <= 90 && lines.length < 3) lines.push(c); }
+      else if (!why && !lines.length) why = cut(t.replace(/^\s*해마\s*[:：]\s*/, ""), 110);
+    });
+    return lines.length ? { why: why, lines: lines } : null;
+  }
+  function localGuess() {
+    var last = data.dives.filter(function (d) { return !d.care && (d.heavy || d.left); }).slice(-1)[0];
+    if (!last) return null;
+    var word = last.heavy || last.left;
+    return { why: "지난 다이브에서 ‘" + cut(word, 40) + "’라는 말이 가장 무거웠죠. 그 말에서 시작해 봐도 좋을 것 같아요.", lines: [], local: true };
+  }
+  function reunionThread(rec) {
+    return (rec.talk || []).map(function (m) { return (m[0] === "yun" ? "해마" : (m[0] === "pick" ? "사용자가 고른 상상 속 상대의 대답(" : "사용자")) + (m[0] === "pick" ? m[1].replace(/: /, "): ") : ": " + m[1]); }).join("\n");
+  }
+  var ANSWER_KINDS = ["가장 듣고 싶은 대답", "가장 두려운 대답", "실제로 나올 법한 대답"];
+  var ANSWER_LOCAL = ["미안해. 그때 제대로 말하지 못한 거, 나도 계속 마음에 걸렸어.", "이제 와서 그 얘기를 왜 해. 다 끝난 일이잖아.", "……잘 지냈어? 뭐라고 말해야 할지 잘 모르겠다."];
+  function genAnswers(rec) {
+    var material = reunionMaterial(rec);
+    return askAI(PERSONA + "사용자가 '만약 그 사람을 다시 만난다면 하고 싶은 말'을 적었습니다. 사용자가 그 말을 더 깊이 들여다볼 수 있도록, 그 말을 들은 상대가 할 법한 대답 세 가지를 상상해서 건넵니다. 당신은 그 사람을 알지 못하므로, 아래 이야기에 드러난 것만 바탕으로 상상합니다.\n" +
+      (material ? "\n당신이 그동안 들은 이야기:\n" + material + "\n" : "") +
+      "\n사용자가 적은 말:\n" + rec.text +
+      (rec.talk && rec.talk.length ? "\n\n그 말을 두고 나눈 대화:\n" + reunionThread(rec) : "") +
+      "\n\n아래 형식 그대로 세 줄만 답하세요. 다른 말은 덧붙이지 않습니다.\n듣고 싶은: (사용자가 가장 듣고 싶어 할 대답)\n두려운: (사용자가 가장 두려워할 대답)\n나올 법한: (실제로 나올 법한, 어색하거나 평범한 대답)\n각 대답은 상대가 사용자에게 직접 하는 말투의 한두 문장, 50자 이내입니다. 두려운 대답도 욕설이나 인격을 깎아내리는 말은 쓰지 않습니다. 위 이야기에 없는 구체적 사실은 지어내지 않습니다." +
+      "\n사용자가 위험한 상태로 보이면 다른 말 없이 HELP 한 단어만 답합니다.");
+  }
+  function parseAnswers(raw) {
+    if (!raw) return null;
+    var out = [null, null, null], keys = [/듣고\s*싶은/, /두려운/, /나올\s*법한/];
+    String(raw).split(/\n+/).forEach(function (l) {
+      var m = /^\s*(?:[-•·*]\s*)?([^:：]{2,14})[:：]\s*(.+)$/.exec(l);
+      if (!m) return;
+      for (var i = 0; i < 3; i++) if (!out[i] && keys[i].test(m[1])) out[i] = cut(m[2].replace(/^["'“‘(]+|["'”’)]+$/g, "").trim(), 110);
+    });
+    return out[0] && out[1] && out[2] ? out : null;
+  }
+  function genFinal(rec) {
+    return askAI(PERSONA + "사용자가 '만약 그 사람을 다시 만난다면 하고 싶은 말'을 적고 당신과 이야기했습니다. 이제 그 말을 한 문장으로 줄여 물 위로 띄워 보내려 합니다.\n\n사용자가 적은 말:\n" + rec.text +
+      (rec.talk && rec.talk.length ? "\n\n그 말을 두고 나눈 대화:\n" + reunionThread(rec) : "") +
+      "\n\n지금까지의 이야기에서 사용자가 끝내 남기고 싶어 할 한 문장을 제안하세요. 사용자가 그 사람에게 직접 건네는 말투로, 사용자가 쓴 표현을 살려서, 40자 이내 한 문장만 답합니다. 따옴표나 설명은 붙이지 않습니다." +
+      "\n사용자가 위험한 상태로 보이면 다른 말 없이 HELP 한 단어만 답합니다.");
+  }
+  function genReunion(rec) {
+    var material = reunionMaterial(rec), talk = rec.talk || [], first = !talk.length;
+    var last = first ? rec.text : talk[talk.length - 1][1];
+    var turns = talk.filter(function (m) { return m[0] === "me"; }).length;
+    return askAI(PERSONA + "사용자가 '만약 그 사람을 다시 만난다면 어떤 말을 하고 싶은가'라는 물음에 답을 적었고, 지금 그 말을 가운데 두고 당신과 이야기하고 있습니다. 이 말은 상대에게 전해지지 않고 사용자만 볼 수 있게 보관됩니다.\n" +
+      (material ? "\n당신이 그동안 들은 이야기:\n" + material + "\n" : "") +
+      "\n사용자가 적은 '다시 만난다면 하고 싶은 말':\n" + rec.text +
+      (first ? "" : "\n\n그 말을 두고 지금까지 나눈 대화:\n" + reunionThread(rec)) +
+      "\n\n해마로서 두세 문장, 200자 이내로 답하세요." +
+      (first
+        ? " 그 말에서 가장 마음이 실린 표현 하나를 그대로 받아 주고, 그 말 아래에 있는 마음을 한 가지만 짚어 줍니다." + (material ? " 그동안 들은 이야기와 이어지는 지점이 뚜렷하면 한 문장으로 알아줍니다." : "") + " 마지막 문장은 그 말을 더 들여다보게 하는 질문 하나입니다(예: 그 말을 들은 그 사람이 뭐라고 답할 것 같은지, 정말 듣고 싶은 대답이 무엇인지)."
+        : (talk[talk.length - 1][0] === "pick" ? " 사용자는 방금 당신이 상상해 보여 준 상대의 대답 세 가지 중 하나를 골랐습니다. 그것은 실제 상대의 말이 아니라 상상입니다. 왜 그 대답이 가장 마음에 걸렸을지 한 가지 짚어 주고, 그 대답을 들었다면 뭐라고 되받고 싶은지 묻습니다." : "") + " 사용자의 마지막 말을 받아서, 처음 적은 '하고 싶은 말'과 어떻게 이어지는지 짚어 줍니다." + (turns >= REUNION_TURNS
+          ? " 이번이 이 대화의 마지막 답입니다. 질문하지 않고, 오늘 이 말을 두고 사용자가 새로 알게 된 것을 한 문장으로 정리해 주며 따뜻하게 마무리합니다."
+          : " 마지막 문장은 아직 묻지 않은 방향의 질문 하나입니다(그 사람의 대답, 정말 바라는 것, 그 말을 한 뒤의 나, 그 말 중 나 자신에게 하는 부분 가운데에서 고릅니다).")) +
+      " 그 사람에게 실제로 연락하라고 권하지 않고, 다시 만날 수 있을지 없을지도 단정하지 않습니다." + RULES + readUser(last));
+  }
+  function reunion(done) {
+    flow++; phase = "idle"; chat = null; dive = null;
+    var tok = flow;
+    layout(false);
+    function pastList(skip) {
+      var list = data.reunion.filter(function (r) { return r !== skip; }).slice().reverse();
+      if (!list.length) return null;
+      var box = el("div", { class: "past" });
+      list.forEach(function (r) {
+        var n = (r.talk || []).filter(function (m) { return m[0] === "me"; }).length;
+        box.appendChild(el("div", { class: "past-item" }, [
+          el("span", { class: "mail-date", text: fmtDate(r.ts) }),
+          el("span", { class: "mail-text", text: r.text + (r.sent ? "\n→ 띄워 보낸 말: " + r.final : "") }),
+          el("span", { class: "past-acts" }, [
+            btn(n ? "이어서 보기" : "다시 보기", "text", function () { reunion(r); }),
+            btn("지우기", "text", function () {
+              data.reunion = data.reunion.filter(function (x) { return x !== r; });
+              reunionGuess = null;
+              persist();
+              reunion(done && done !== r ? done : null);
+            })
+          ])
+        ]));
+      });
+      return el("div", { class: "past" }, [el("p", { class: "small", text: (skip ? "예전에 적은 말 " : "지금까지 적은 말 ") + list.length + "개" }), box]);
+    }
+    if (done) {
+      if (!Array.isArray(done.talk)) done.talk = done.reply ? [["yun", done.reply]] : [];
+      var mode = "talk", busy = false;
+      var thread = el("ul", { class: "msgs thread", "aria-live": "polite" });
+      var zone = el("div", { class: "controls" });
+      function line(who, text) {
+        var t = el("span", { class: "t", text: text });
+        thread.appendChild(el("li", { class: who === "yun" ? "yun" : "me" }, [el("span", { class: "who", text: who === "yun" ? "해마" : (who === "pick" ? "내가 고른 대답" : "나") }), t]));
+        return t;
+      }
+      function myTurns() { return done.talk.filter(function (m) { return m[0] === "me"; }).length; }
+      function carry() {
+        pendingCarry = "사용자가 '만약 그 사람을 다시 만난다면 하고 싶은 말'로 적은 것: " + cut(done.text, 400) +
+          (done.final ? "\n사용자가 그 말을 한 문장으로 줄인 것: " + done.final : "") +
+          (done.talk.length ? "\n그 말을 두고 나눈 대화:\n" + cut(reunionThread({ talk: done.talk.slice(-6) }), 900) : "");
+        start();
+      }
+      function foot(primaryDive) {
+        return el("div", { class: "btns" }, [
+          done.care ? null : ibtn("dive", "이 말을 가지고 같이 내려가기", primaryDive ? "" : "line", carry),
+          btn("새로 적기", "text", function () { reunion(); }),
+          btn("7일 코스로", "text", course)
+        ]);
+      }
+      function setControls() {
+        zone.textContent = "";
+        var inp = null;
+        if (done.care) { zone.appendChild(careCard()); zone.appendChild(foot(false)); return null; }
+        if (done.sent) {
+          zone.appendChild(el("div", { class: "card sent" }, [
+            el("p", { class: "guess-head" }, [ic("release"), el("span", { text: fmtDate(done.sent) + " · 물 위로 띄워 보낸 말" })]),
+            el("p", { class: "sent-line", text: done.final }),
+            el("p", { class: "small", text: "그 말은 이제 물 위에 있어요. 전해지지 않아도, 말하고 난 사람은 전과 조금 달라져요." })
+          ]));
+          zone.appendChild(foot(true));
+          return null;
+        }
+        if (busy) { zone.appendChild(el("p", { class: "small", text: "해마가 듣고 있어요." })); return null; }
+        if (mode === "final") { finalStep(); return null; }
+        if (mode === "release") { releaseStep(); return null; }
+        var left = REUNION_TURNS - myTurns();
+        if (left > 0) {
+          inp = el("input", { type: "text", id: "again-more", maxlength: "400", placeholder: "해마의 말에 이어서 이야기해요.", autocomplete: "off", "aria-label": "해마에게 이어서 하는 말" });
+          var send = btn("보내기", "", function () {
+            var text = inp.value.trim();
+            if (!text) return;
+            done.talk.push(["me", text]);
+            line("me", text);
+            if (CRISIS.test(text)) { done.care = true; done.talk.push(["yun", CARE_LINE]); line("yun", CARE_LINE); persist(); setControls(); return; }
+            persist();
+            answer();
+          });
+          send.disabled = true;
+          inp.addEventListener("input", function () { send.disabled = !inp.value.trim(); });
+          inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); send.click(); } });
+          zone.appendChild(el("div", { class: "say" }, [inp, send]));
+          zone.appendChild(el("p", { class: "small", text: "이 말을 두고 " + left + "번 더 이야기할 수 있어요." }));
+        } else zone.appendChild(el("p", { class: "small", text: "오늘은 이 말을 두고 충분히 이야기했어요. 이제 한 문장으로 줄여서 띄워 보내요." }));
+        zone.appendChild(el("div", { class: "btns" }, [
+          done.answers ? null : ibtn("again", "그 사람의 대답 상상해 보기", "line", imagine),
+          ibtn("release", "한 문장으로 줄여 띄워 보내기", left > 0 ? "line" : "", function () { mode = "final"; setControls(); })
+        ]));
+        zone.appendChild(foot(false));
+        return inp;
+      }
+      function answer() {
+        busy = true; setControls();
+        var node = line("yun", "· · ·");
+        node.classList.add("typing");
+        var turn = myTurns(), lastM = done.talk[done.talk.length - 1];
+        var fallback = lastM && lastM[0] === "pick"
+          ? "그 대답을 골랐네요. 그 말을 들었다고 상상하면, 나는 뭐라고 되받고 싶어요?"
+          : (turn
+            ? localReply(lastM[1], turn >= REUNION_TURNS ? "여기까지 꺼내 놓은 것만으로도 그 말은 처음보다 또렷해졌어요. 제가 잘 맡아 둘게요." : REUNION_NEXT[(turn - 1) % REUNION_NEXT.length])
+            : localReply(done.text, "그 말을 여기 꺼내 놓은 것만으로도 마음이 조금은 정리됐을 거예요. " + REUNION_NEXT[0]));
+        var req = genReunion(done);
+        req.live.node = node;
+        req.live.ok = function () { return tok === flow; };
+        req.then(function (raw) {
+          var text;
+          if (raw && isHelp(raw)) { done.care = true; text = CARE_LINE; }
+          else text = clean(raw, 420) || fallback;
+          done.talk.push(["yun", text]);
+          if (!done.reply) done.reply = text;
+          persist();
+          if (tok !== flow) return;
+          node.classList.remove("typing");
+          node.textContent = text;
+          busy = false;
+          var inp = setControls();
+          if (inp) inp.focus();
+        });
+      }
+      function imagine() {
+        busy = true; setControls();
+        zone.textContent = "";
+        zone.appendChild(el("p", { class: "small typing-line", text: "해마가 그 사람의 대답을 상상해 보고 있어요." }));
+        genAnswers(done).then(function (raw) {
+          if (raw && isHelp(raw)) { done.care = true; done.talk.push(["yun", CARE_LINE]); persist(); if (tok === flow) { line("yun", CARE_LINE); busy = false; setControls(); } return; }
+          done.answers = parseAnswers(raw) || ANSWER_LOCAL.slice();
+          persist();
+          if (tok !== flow) return;
+          busy = false;
+          paintAnswers();
+          setControls();
+        });
+      }
+      var answerBox = el("section", { class: "card guess", hidden: "" });
+      function paintAnswers() {
+        answerBox.textContent = "";
+        if (!done.answers || done.care) { answerBox.hidden = true; return; }
+        answerBox.hidden = false;
+        answerBox.appendChild(el("p", { class: "guess-head" }, [ic("again"), el("span", { text: "상상해 본 그 사람의 대답" })]));
+        answerBox.appendChild(el("p", { class: "small", text: "해마가 상상한 대답이에요. 실제 그 사람은 전혀 다르게 말할 수 있어요." + (done.picked == null ? " 지금 마음에 가장 걸리는 대답을 하나 골라 봐요." : "") }));
+        var picks = el("div", { class: "picks" });
+        done.answers.forEach(function (a, i) {
+          var b = el("button", { class: "pick" + (done.picked === i ? " on" : ""), type: "button", on: { click: function () {
+            if (done.picked != null || busy || done.sent) return;
+            done.picked = i;
+            var said = ANSWER_KINDS[i] + ": “" + a + "”";
+            done.talk.push(["pick", said]);
+            line("pick", said);
+            persist();
+            paintAnswers();
+            mode = "talk";
+            answer();
+          } } }, [el("span", { class: "tag" + (done.picked === i ? " on" : ""), text: ANSWER_KINDS[i] }), el("span", { text: "“" + a + "”" })]);
+          if (done.picked != null) b.disabled = true;
+          picks.appendChild(b);
+        });
+        answerBox.appendChild(picks);
+      }
+      function finalStep() {
+        var inp = el("input", { type: "text", id: "again-final", maxlength: "80", placeholder: "그 사람에게 남기고 싶은 단 한 문장", autocomplete: "off", "aria-label": "한 문장으로 줄인 말", value: done.final || "" });
+        var ok = btn("이 문장으로 정하기", "", function () {
+          var text = inp.value.trim();
+          if (!text) return;
+          if (CRISIS.test(text)) { done.care = true; done.talk.push(["yun", CARE_LINE]); line("yun", CARE_LINE); persist(); mode = "talk"; setControls(); return; }
+          done.final = text; persist();
+          mode = "release"; setControls();
+        });
+        var help = btn("해마에게 줄여 달라고 하기", "line", function () {
+          help.disabled = true; help.textContent = "해마가 줄여 보고 있어요";
+          genFinal(done).then(function (raw) {
+            var t = raw && !isHelp(raw) ? clean(raw, 120).split("\n")[0].replace(/^["'“‘]+|["'”’]+$/g, "").trim() : "";
+            if (tok !== flow || mode !== "final") return;
+            help.disabled = false; help.textContent = "다르게 줄여 달라고 하기";
+            inp.value = cut(t || done.text.split(/[.?!\n]/)[0].trim() || done.text, 80);
+            ok.disabled = !inp.value.trim();
+            inp.focus();
+          });
+        });
+        ok.disabled = !inp.value.trim();
+        inp.addEventListener("input", function () { ok.disabled = !inp.value.trim(); });
+        inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); ok.click(); } });
+        zone.appendChild(el("div", { class: "card guess" }, [
+          el("p", { class: "guess-head" }, [ic("release"), el("span", { text: "한 문장으로 줄이기" })]),
+          el("p", { class: "guess-lead", text: "지금까지 한 말을 딱 한 문장으로 줄인다면, 어떤 말이 남아요?" }),
+          inp,
+          el("div", { class: "btns" }, [ok, help, btn("대화로 돌아가기", "text", function () { mode = "talk"; setControls(); })])
+        ]));
+        inp.focus();
+      }
+      function releaseStep() {
+        var hb = holdButton("꾹 눌러\n띄워 보내기", "release");
+        var word = el("p", { class: "sent-line big", text: done.final });
+        var hint = el("p", { class: "small", text: "버튼을 3초 동안 누르고 있으면, 이 문장이 물 위로 떠올라요. 손을 떼면 멈춰요." });
+        zone.appendChild(el("div", { class: "card guess release-card" }, [
+          word,
+          el("div", { class: "hold-row" }, [hb.node, el("div", { class: "hold-side" }, [hint, btn("문장 고치기", "text", function () { held = false; mode = "final"; setControls(); })])])
+        ]));
+        var p = 0, prev = 0, fin = false;
+        function tick(now) {
+          if (tok !== flow || mode !== "release" || fin || !hb.node.isConnected) { held = false; return; }
+          var dt = prev ? Math.min(100, now - prev) : 0;
+          prev = now;
+          p = Math.max(0, Math.min(1, p + (held ? dt / 3000 : -dt / 1800)));
+          hb.ring(p);
+          word.style.opacity = String(1 - p * 0.35);
+          word.style.transform = "translateY(" + (-p * 14).toFixed(1) + "px)";
+          if (p >= 1) {
+            fin = true; hb.off();
+            word.style.opacity = ""; word.style.transform = "";
+            word.classList.add("afloat");
+            hint.textContent = "떠오르고 있어요.";
+            setTimeout(function () {
+              done.sent = Date.now(); persist();
+              if (tok !== flow) return;
+              mode = "talk"; setControls();
+            }, reduce ? 600 : 2600);
+            return;
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        hb.node.focus();
+      }
+      var h2 = el("h2", { text: "그 말을 가운데 두고, 같이 들여다봐요." });
+      done.talk.forEach(function (m) { line(m[0], m[1]); });
+      paintAnswers();
+      show([
+        el("p", { class: "label", text: "다시 만난다면 · " + fmtDate(done.ts) }),
+        h2,
+        el("article", { class: "letter" }, [el("p", { class: "said", text: done.text })]),
+        thread,
+        answerBox,
+        zone,
+        el("p", { class: "small", text: "이 말과 대화는 그 사람에게 전해지지 않아요. 이 브라우저에만 보관되고, 언제든 지울 수 있어요." }),
+        pastList(done)
+      ], h2);
+      var pending = !done.care && !done.sent && (!done.talk.length || done.talk[done.talk.length - 1][0] !== "yun");
+      if (pending) answer(); else setControls();
+      return;
+    }
+    var h = el("h2", { text: "만약 그 사람을 다시 만난다면, 어떤 말을 하고 싶어요?" });
+    var area = el("textarea", { id: "again-say", maxlength: "600", placeholder: "하고 싶었던 말, 묻고 싶었던 것, 끝내 못 한 인사. 무엇이든 괜찮아요.", "aria-label": "다시 만난다면 하고 싶은 말" });
+    var count = el("span", { class: "small", text: "0 / 600" });
+    var send = btn("해마와 이 말 들여다보기", "", function () {
+      var text = area.value.trim();
+      if (!text) return;
+      var rec = { ts: Date.now(), text: text, reply: "", talk: [] };
+      if (CRISIS.test(text)) { rec.care = true; rec.reply = CARE_LINE; rec.talk.push(["yun", CARE_LINE]); }
+      data.reunion.push(rec);
+      data.reunion = data.reunion.slice(-30);
+      reunionGuess = null;
+      persist();
+      reunion(rec);
+    });
+    function sync() { send.disabled = !area.value.trim(); count.textContent = area.value.length + " / 600"; }
+    send.disabled = true;
+    area.addEventListener("input", sync);
+    var material = reunionMaterial(null), guessBox = null;
+    if (material) {
+      var body = el("div", { class: "guess-body", "aria-live": "polite" });
+      guessBox = el("section", { class: "card guess" }, [
+        el("p", { class: "guess-head" }, [ic("sea"), el("span", { text: "해마의 짐작" })]),
+        body
+      ]);
+      function paint(g) {
+        body.textContent = "";
+        if (!g) { guessBox.hidden = true; return; }
+        if (g.lines.length) body.appendChild(el("p", { class: "guess-lead", text: "그동안 들려준 이야기를 다시 읽어 봤어요. " + callName() + "은 이런 말을 하고 싶어 하는 것 같아요." }));
+        if (g.why) body.appendChild(el("p", { class: g.lines.length ? "small" : "guess-lead", text: g.why }));
+        if (g.lines.length) {
+          var picks = el("div", { class: "picks" });
+          g.lines.forEach(function (l) {
+            picks.appendChild(el("button", { class: "pick", type: "button", text: "“" + l + "”", on: { click: function () {
+              area.value = (area.value.trim() ? area.value.replace(/\s+$/, "") + "\n" : "") + l;
+              sync(); area.focus();
+            } } }));
+          });
+          body.appendChild(picks);
+          body.appendChild(el("p", { class: "small", text: "가까운 말을 누르면 아래에 옮겨 적어 줘요. 고쳐 써도 되고, 전혀 다른 말을 적어도 돼요." }));
+        }
+      }
+      if (reunionGuess && reunionGuess.key === material) paint(reunionGuess.g);
+      else {
+        body.appendChild(el("p", { class: "small typing-line", text: "해마가 그동안의 이야기를 다시 읽어 보고 있어요." }));
+        genGuess(material).then(function (raw) {
+          var g = parseGuess(raw) || localGuess();
+          reunionGuess = { key: material, g: g };
+          if (tok === flow) paint(g);
+        });
+      }
+    }
+    show([
+      el("p", { class: "label", text: "다시 만난다면" }),
+      h,
+      el("p", { class: "muted", text: "보내지 않는 말이에요. 그 사람에게 전해지지 않으니, 다듬지 않고 솔직하게 적어도 돼요. 다 적으면 해마가 그 말을 가운데 두고 같이 이야기해요." }),
+      guessBox,
+      area,
+      el("div", { class: "btns" }, [send, btn("7일 코스로", "text", course), count]),
+      material ? null : el("p", { class: "small", text: "다이브를 하고 나면, 해마가 그동안 들은 이야기를 바탕으로 하고 싶어 할 말을 먼저 짐작해 줘요." }),
+      pastList(null)
+    ], area);
+  }
+
   var PRICE = 5900, PRICE_TEXT = "5,900원";
   function nextBilling(ts) { var d = new Date(ts); d.setMonth(d.getMonth() + 1); return fmtDate(d.getTime()); }
   var gateNote = false;
@@ -1941,7 +2382,7 @@ function about(i) {
         point("sea", "해마가 기억해요", "나눈 이야기를 기억해서, 다음 다이브와 수면 대화에서 이어 가요."),
         point("course", "하루로 끝나지 않아요", "7일 코스에서는 날마다 다른 주제로, 어제 이야기에서 시작해요.")
       ])]),
-      el("p", { class: "small", text: "자유 다이브와 7일 코스 1일차, 하루 " + FREE_TALK + "번의 수면 대화는 무료예요. 해마는 AI이고 전문 상담을 대신하지 않아요." }),
+      el("p", { class: "small", text: "자유 다이브와 7일 코스 1일차, 하루 " + FREE_TALK + "번의 수면 대화는 무료예요." }),
       el("div", { class: "btns" }, [
         ibtn("member", data.member ? "멤버십 보기" : "멤버십 알아보기", "", membership),
         ibtn("dive", "해마와 입수하기", "line", start),
@@ -2105,12 +2546,13 @@ function about(i) {
   }
   function mergeGuest(id) {
     var g = data, raw = acct(id).data;
-    if (store.current || raw === g || !(g.dives.length || g.chat.length || g.member)) return;
+    if (store.current || raw === g || !(g.dives.length || g.chat.length || g.member || g.reunion.length)) return;
     var a = norm(raw);
     a.dives = a.dives.concat(g.dives).sort(function (x, y) { return x.ts - y.ts; });
     if (g.course.done.length > a.course.done.length) a.course = g.course;
     a.chat = a.chat.concat(g.chat).slice(-80);
     a.notes = a.notes.concat(g.notes).slice(-6);
+    a.reunion = a.reunion.concat(g.reunion).sort(function (x, y) { return x.ts - y.ts; }).slice(-30);
     a.member = a.member || g.member;
     a.seenAbout = a.seenAbout || g.seenAbout;
     a.seenHow = a.seenHow || g.seenHow;
